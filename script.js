@@ -9,8 +9,8 @@ const CONFIG = {
 
   // "View Location" buttons. Paste the Google Maps share links for each venue here.
   // Leave as '' until you have the link: the button then stays hidden (no guessed/invented link).
-  ceremonyMapUrl: '',   // St. John Nepumcian Forane Church, Parappur (betrothal ceremony)
-  receptionMapUrl: ''   // Mar Joseph Kundukulam Parish Hall, Parappur (reception)
+  ceremonyMapUrl: 'https://maps.app.goo.gl/BeuUkZ2nv53qp36X9',   // St. John Nepumcian Forane Church, Parappur (betrothal ceremony)
+  receptionMapUrl: 'https://maps.app.goo.gl/qjp5UzHtVixjjxx36'   // Mar Joseph Kundukulam Parish Hall, Parappur (reception)
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -81,6 +81,12 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(guard);
       guard = setTimeout(() => proceed(), 8000);
     });
+
+    // Skip button: stop the video and go straight to the hero (names fade in as usual).
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      openingVideo.pause();
+      proceed();
+    }, { once: true });
 
     openingVideo.muted = true;
     openingVideo.currentTime = 0;

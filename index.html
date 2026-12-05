@@ -301,6 +301,19 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   0%,100%{box-shadow:0 0 0 0 rgba(198,161,91,0.0);}
   50%{box-shadow:0 0 0 8px rgba(198,161,91,0.08);}
 }
+#open .skip-btn{
+  position:absolute;z-index:20;
+  top:calc(env(safe-area-inset-top,0px) + 18px);right:18px;
+  padding:9px 16px 9px 18px;
+  font-family:var(--font-label);font-size:10.5px;letter-spacing:0.28em;text-transform:uppercase;
+  color:var(--ivory);background:rgba(20,17,10,0.45);
+  border:1px solid rgba(198,161,91,0.6);border-radius:999px;
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  text-shadow:0 1px 4px rgba(0,0,0,0.8);
+  opacity:0;pointer-events:none;transition:opacity .6s ease;
+}
+#open.revealing:not(.ended) .skip-btn{opacity:1;pointer-events:auto;}
+#open .skip-btn:hover{background:rgba(20,17,10,0.65);}
 #open .open-hint{
   margin-top:16px;
   font-family:var(--font-label);
@@ -1067,6 +1080,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
       <div class="end-name">Shinto</div>
       <div class="end-date">04 January 2027</div>
     </div>
+    <button class="skip-btn" id="skipBtn" type="button" aria-label="Skip opening video">Skip</button>
     <div class="open-content">
       <div class="monogram">RS</div>
       <div class="invite-line1">Betrothal Invitation</div>
