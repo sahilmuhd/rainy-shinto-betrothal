@@ -22,8 +22,8 @@ const CONFIG = {
 
   // "Our Moments" gallery. Leave empty to keep the section hidden.
   // Example: { src: 'assets/gallery/rainy-shinto-01.jpg', alt: 'Rainy and Shinto', width: 1280, height: 855 }
-  // Seconds the names stay on the opening video's last frame before the dance video fades in. -1 = never (keep last frame).
-  heroVideoDelaySec: 5,
+  // Seconds the names stay on the opening video's last frame before the dance video fades in (kept short so it reads as the hero). -1 = never (keep last frame).
+  heroVideoDelaySec: 0.5,
 
   gallery: []
 };
@@ -77,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prefersReduced || !heroVideo || CONFIG.heroVideoDelaySec < 0) return;
     // 2) After a hold, the original dance video fades in behind the same text (falls back silently if it cannot play).
     setTimeout(() => {
+      try { heroVideo.currentTime = 0; } catch(e){}
       const p = heroVideo.play();
       heroVideo.addEventListener('playing', () => { hero.classList.add('vid'); heroVideo.classList.add('on'); }, { once:true });
       if (p && p.catch) p.catch(() => {});
@@ -92,11 +93,22 @@ document.addEventListener('DOMContentLoaded', () => {
     endGuard = setTimeout(finishOpening, (d - (openingVideo.currentTime || 0)) * 1000 + 1500);
   }
 
+  // Warm up the dance video during the opening clip so it starts the instant the hero appears.
+  function primeHeroVideo(){
+    if (!heroVideo || prefersReduced || CONFIG.heroVideoDelaySec < 0) return;
+    try {
+      heroVideo.muted = true; heroVideo.load();
+      const p = heroVideo.play();
+      if (p && p.then) p.then(() => { if (!hero.classList.contains('show')) heroVideo.pause(); }).catch(() => {});
+    } catch(e){}
+  }
+
   function openInvitation(){
     if (opened) return;
     opened = true;
     openSection.classList.add('revealing');   // fade the button away; nothing else is ever drawn over the video
     startMusic();                              // the tap counts as the user gesture
+    primeHeroVideo();
 
     // Users who prefer reduced motion skip the cinematic clip and land on the hero directly.
     if (prefersReduced){ finishOpening(); return; }
