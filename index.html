@@ -499,7 +499,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 }
 
 /* Soft dark halo behind text blocks so info stays readable over the bright photo */
-#couple .content::before,#scripture .content::before,#savedate .content::before,
+#couple .content::before,#savedate .content::before,
 #venues .content::before,#countdown .content::before{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(ellipse 95% 62% at 50% 50%, rgba(22,18,10,0.5) 0%, rgba(22,18,10,0.34) 55%, rgba(22,18,10,0) 100%);
@@ -552,25 +552,37 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   background:linear-gradient(180deg, rgba(46,42,34,0.23) 0%, rgba(46,42,34,0.18) 26%, rgba(46,42,34,0.23) 55%, rgba(30,26,18,0.41) 100%);
 }
 #couple .content{
-  padding:80px 26px 64px;
-  justify-content:center;
+  padding:70px 22px 48px;
+  justify-content:flex-start;
   align-items:center;
-  gap:10px;
+  gap:14px;
 }
 #couple .couple-head{
-  text-align:center;color:var(--ivory);margin-bottom:4px;
+  text-align:center;color:var(--ivory);margin-bottom:2px;
 }
 #couple .couple-head h2{
-  font-family:var(--font-display);font-style:normal;font-size:28px;margin:8px 0 4px;color:var(--ivory);
+  font-family:var(--font-display);font-style:normal;font-size:30px;margin:8px 0 0;color:var(--ivory);
   font-weight:600;letter-spacing:0.02em;
   text-shadow:0 2px 8px rgba(0,0,0,0.8), 0 3px 20px rgba(0,0,0,0.6);
+}
+.couple-details{
+  width:100%;
+  max-width:480px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 .couple-card{
   text-align:center;
   color:var(--ivory);
-  padding:10px 4px 6px;
+  padding:16px 16px 14px;
   width:100%;
-  max-width:340px;
+  max-width:none;
+  border:1px solid rgba(217,190,139,0.38);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(31,27,18,0.58),rgba(31,27,18,0.28));
+  box-shadow:0 14px 34px rgba(0,0,0,0.18),inset 0 1px rgba(250,245,233,0.05);
+  backdrop-filter:blur(5px);
 }
 .couple-card .who{
   font-family:var(--font-label);
@@ -578,7 +590,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   letter-spacing:0.35em;
   text-transform:uppercase;
   color:var(--gold-soft);
-  margin-bottom:10px;
+  margin-bottom:6px;
   text-shadow:0 2px 6px rgba(0,0,0,0.9), 0 3px 16px rgba(0,0,0,0.7);
 }
 .couple-card .name{
@@ -588,7 +600,7 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
   font-size:clamp(25px,7.6vw,32px);
   line-height:1.2;
   color:var(--ivory);
-  margin:0 auto 12px;
+  margin:0 auto 8px;
   max-width:320px;
   text-wrap:balance;
   letter-spacing:0.02em;
@@ -599,85 +611,71 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
 .couple-card .parent-line{
   font-family:var(--font-body);
   font-style:italic;
-  font-size:clamp(16px,4.6vw,18px);
+  font-size:clamp(15px,4.2vw,17px);
   color:var(--ivory);
-  margin-bottom:10px;
-  line-height:1.5;
+  margin-bottom:8px;
+  line-height:1.4;
   text-shadow:0 2px 10px rgba(0,0,0,0.8), 0 3px 18px rgba(0,0,0,0.6);
 }
+.couple-card .grandparents{
+  margin:6px 0;
+  font-size:clamp(13px,3.5vw,15px);
+  line-height:1.35;
+}
+.couple-card .grandparents .pn{display:inline;font-weight:500;}
+.couple-card .grandparents .amp{display:inline;color:var(--gold-soft);margin:0 4px;}
 .couple-card .address{
   font-family:var(--font-label);
   font-size:11.5px;
   letter-spacing:0.16em;
   text-transform:uppercase;
   color:var(--ivory);
-  line-height:1.7;
+  line-height:1.55;
   text-shadow:0 2px 10px rgba(0,0,0,0.8), 0 3px 18px rgba(0,0,0,0.6);
 }
 .couple-divider{
-  display:flex;align-items:center;justify-content:center;gap:12px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
   color:var(--gold-soft);
   font-family:var(--font-display);font-style:italic;font-size:18px;
-  margin:4px 0;
+  margin:0;
+  height:18px;
 }
-.couple-divider .ln{width:30px;height:1px;background:var(--gold);opacity:.7;}
+.couple-divider .ln{width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.8;}
+.couple-divider .ln:last-child{background:linear-gradient(90deg,var(--gold),transparent);}
 
-/* ============================================================
-   04b SCRIPTURE / INVITATION
-   ============================================================ */
-#scripture .bg-media{ object-position:center 40%; }
-#scripture .bg-scrim{
-  background:linear-gradient(180deg, rgba(46,42,34,0.23) 0%, rgba(46,42,34,0.18) 26%, rgba(46,42,34,0.23) 55%, rgba(30,26,18,0.41) 100%);
-}
-#scripture .content{
-  align-items:center;justify-content:center;text-align:center;color:var(--ivory);
-  padding:84px 26px 68px;
-}
-.verse{
+.couple-verse{
   font-family:var(--font-display);
   font-style:italic;
-  font-size:clamp(18px,5.1vw,22px);
-  line-height:1.6;
+  font-size:clamp(14px,3.8vw,17px);
+  line-height:1.45;
+  max-width:420px;
+  margin:4px 0 0;
+  text-align:center;
   color:var(--ivory);
-  max-width:340px;
-  margin:0;
-  text-shadow:0 2px 8px rgba(0,0,0,0.85), 0 3px 22px rgba(0,0,0,0.6);
+  text-shadow:0 2px 8px rgba(0,0,0,0.85),0 3px 18px rgba(0,0,0,0.6);
 }
-.verse-ref{
-  margin-top:14px;
-  font-family:var(--font-label);
-  font-weight:500;
-  font-size:12px;
-  letter-spacing:0.3em;
-  padding-left:0.3em;
-  text-transform:uppercase;
-  color:var(--gold-soft);
-  text-shadow:0 1px 4px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.7);
-}
-.invite-copy{
+.couple-invite{
   font-family:var(--font-body);
-  font-size:clamp(17px,4.8vw,19px);
-  line-height:1.6;
-  color:var(--ivory);
-  max-width:300px;
-  margin:0;
-  text-shadow:0 1px 6px rgba(0,0,0,0.85), 0 2px 18px rgba(0,0,0,0.6);
+  font-size:clamp(14px,3.8vw,16px);
+  line-height:1.42;
+  max-width:420px;
+  margin:4px 0 0;
+  padding:12px 16px;
+  border-top:1px solid rgba(217,190,139,0.3);
+  border-bottom:1px solid rgba(217,190,139,0.3);
+  text-align:center;
+  color:var(--champagne);
+  text-shadow:0 2px 8px rgba(0,0,0,0.85),0 3px 18px rgba(0,0,0,0.6);
 }
-.invite-copy.em{font-style:italic;color:var(--champagne);}
-.invite-names-block{
-  font-family:var(--font-display);
-  font-style:normal;
-  font-weight:600;
-  font-size:clamp(22px,6.6vw,27px);
-  line-height:1.3;
-  color:var(--ivory);
-  max-width:320px;
-  margin:14px 0;
-  text-wrap:balance;
-  letter-spacing:0.02em;
-  text-shadow:0 2px 8px rgba(0,0,0,0.85), 0 3px 22px rgba(0,0,0,0.6);
+@media (max-height:720px){
+  #couple .content{padding-top:58px;padding-bottom:42px;gap:6px;}
+  #couple .couple-head h2{margin:5px 0 2px;}
+  .couple-card{padding-top:6px;padding-bottom:3px;}
+  .couple-card .name{margin:4px 0;font-size:26px;}
+  .couple-card .parent-line{line-height:1.35;}
+  .couple-card .address{line-height:1.45;}
+  .couple-invite{margin-top:4px;}
 }
-.invite-names-block .amp{display:block;color:var(--gold-soft);font-size:.8em;margin:2px 0;}
 
 /* ============================================================
    05 SAVE THE DATE
@@ -1136,12 +1134,13 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
         <h2>Rainy &amp; Shinto</h2>
       </div>
 
+      <div class="couple-details">
       <div class="couple-card reveal" style="--i:1">
         <div class="who">The Bride</div>
         <div class="name">Rainy</div>
         <div class="parent-line">D/o.<span class="pn">Mrs. Elsy Kuriyakose</span><span class="amp">&amp;</span><span class="pn">Mr. Kuriyakose K.&nbsp;D</span></div>
         <div class="address">Kakkassery House, Parappur<br>Thrissur&nbsp;&ndash;&nbsp;680552</div>
-        <div class="parent-line" style="margin:12px 0 10px;font-size:clamp(15px,4.2vw,16.5px)">Granddaughter of:<span class="pn">Mrs. Mary Devassy</span><span class="amp">&amp;</span><span class="pn">Late&nbsp;Mr.&nbsp;Devassy K.&nbsp;P</span><span class="amp">and</span><span class="pn">Late&nbsp;Mrs.&nbsp;Mary Lazar</span><span class="amp">&amp;</span><span class="pn">Late&nbsp;Mr.&nbsp;Lazar K.&nbsp;C</span></div>
+        <div class="parent-line grandparents">Granddaughter of:&nbsp;<span class="pn">Mrs. Mary Devassy</span><span class="amp">&amp;</span><span class="pn">Late&nbsp;Mr.&nbsp;Devassy K.&nbsp;P</span><span class="amp">and</span><span class="pn">Late&nbsp;Mrs.&nbsp;Mary Lazar</span><span class="amp">&amp;</span><span class="pn">Late&nbsp;Mr.&nbsp;Lazar K.&nbsp;C</span></div>
         <div class="address">Contact: <a href="tel:+919947706987">9947706987</a><br><a href="tel:+918606207068">8606207068</a></div>
       </div>
 
@@ -1155,28 +1154,10 @@ body[style*="overflow: hidden"] .page:not(#open):not(#hero){
         <div class="parent-line">S/o.<span class="pn">Mrs. Bincy Joseph</span><span class="amp">&amp;</span><span class="pn">Late&nbsp;Mr.&nbsp;Joseph T.&nbsp;P</span></div>
         <div class="address">Tharayil House, Nelluvai<br>Thrissur</div>
       </div>
-    </div>
-  </section>
+      </div>
 
-  <!-- ============================================================
-       04 — SCRIPTURE / INVITATION
-  ============================================================ -->
-  <section class="page imgpage theme-tuscan" id="scripture">
-    <div class="page-frame"></div>
-    <img class="bg-media" src="assets/bg-tuscan.jpg" alt="">
-    <div class="bg-scrim"></div>
-    <div class="content">
-      <p class="verse reveal" style="--i:0">&ldquo;The Lord will fulfill his purpose for me; your steadfast love, O Lord, endures forever.&rdquo;</p>
-      <div class="verse-ref reveal" style="--i:1">Psalms 138:8</div>
-      <div class="divider reveal" style="--i:2"></div>
-      <p class="invite-copy em reveal" style="--i:3">Mrs. Elsy Kuriyakose &amp; Mr. Kuriyakose K.&nbsp;D</p>
-      <p class="invite-copy reveal" style="--i:4">Kakkassery House, Parappur, Thrissur&nbsp;&ndash;&nbsp;680552</p>
-      <p class="invite-copy reveal" style="--i:5;margin-top:12px">Cordially invite your esteemed presence and prayers with family on the occasion of the betrothal ceremony of our beloved daughter</p>
-      <div class="invite-names-block reveal" style="--i:6;margin-bottom:4px">Rainy</div>
-      <p class="invite-copy em reveal" style="--i:7;font-size:clamp(15px,4.2vw,16.5px)">Granddaughter of<br>Mrs. Mary Devassy &amp; Late&nbsp;Mr.&nbsp;Devassy K.&nbsp;P<br>and Late&nbsp;Mrs.&nbsp;Mary Lazar &amp; Late&nbsp;Mr.&nbsp;Lazar K.&nbsp;C</p>
-      <div class="invite-names-block reveal" style="--i:8;margin:8px 0 4px"><span class="amp" style="margin:0 0 6px">with</span>Shinto</div>
-      <p class="invite-copy em reveal" style="--i:9;font-size:clamp(15px,4.2vw,16.5px)">S/o. Mrs. Bincy Joseph &amp; Late&nbsp;Mr.&nbsp;Joseph T.&nbsp;P<br>Tharayil House, Nelluvai, Thrissur</p>
-      <p class="invite-copy reveal" style="--i:10;margin-top:14px">On Monday, 4th January 2027, at 11:30&nbsp;AM at St. John Nepumcian Forane Church, Parappur.</p>
+      <p class="couple-verse reveal" style="--i:4">&ldquo;The Lord will fulfill his purpose for me; your steadfast love, O Lord, endures forever.&rdquo;<br><span style="font-family:var(--font-label);font-size:10px;letter-spacing:.22em;text-transform:uppercase;">Psalms 138:8</span></p>
+      <p class="couple-invite reveal" style="--i:5">Cordially invite you to the betrothal ceremony<br>Monday, 4th January 2027 &nbsp;|&nbsp; 11:30&nbsp;AM<br>St. John Nepumcian Forane Church, Parappur</p>
     </div>
   </section>
 
