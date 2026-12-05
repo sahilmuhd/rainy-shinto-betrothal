@@ -19,7 +19,6 @@ Static site (HTML + CSS + JS), ready for Vercel: import the folder, no build ste
 - `gallery` — add photo objects to reveal the "Our Moments" section (hidden until then).
 
 ## Before publishing
-The site URL in index.html meta tags (canonical, og:url, og:image, twitter:image) is **https://rainy-shinto.vercel.app/** — an assumption. Replace it if your domain differs; WhatsApp needs the absolute og:image URL.
+The site URL in index.html meta tags (canonical, og:url, og:image, twitter:image) is **https://rainy-shinto-betrothal.vercel.app/**. Replace it if your domain differs; WhatsApp needs the absolute og:image URL.
 
 If you replace the opening video, re-extract both frames (first -> opening-poster.jpg, last -> hero-poster.jpg) and adjust `--bg-pos-y` / the hero text offset in index.html if the cross moves.
-# rainy-shinto-betrothal
