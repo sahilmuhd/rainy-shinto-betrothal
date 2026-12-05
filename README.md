@@ -1,24 +1,27 @@
-# Rainy & Shinto — Betrothal Invitation
+# Rainy & Shinto — Betrothal Invitation (bride-side)
 
-Static site (HTML + CSS + JS), ready for Vercel: import the folder, no build step.
+Static site (plain HTML/CSS/JS, no build step). Deploy the folder as-is on Vercel.
 
 ## Files
 | File | Purpose |
 |---|---|
-| assets/opening.mp4 | Opening video (unmodified, 720x1280, 8 s, played once, muted) |
-| assets/opening-poster.jpg | First frame of the video (shown before/while it starts) |
-| assets/hero-poster.jpg | Exact last frame (frame 192/192) of the video, used as the hero background |
-| assets/og-image.jpg | 1200x630 WhatsApp / social preview |
-| assets/song.mp3 | Background music (carried over from the original site) |
-| assets/bg-tuscan.jpg, couple-footer-bg.jpg | Original page backgrounds (scenery only, no people) |
+| assets/opening.mp4 | Opening video (supplied clip, unmodified), plays once when "Open Invitation" is tapped |
+| assets/opening-poster.jpg | First frame of opening.mp4 (shown before play) |
+| assets/hero-poster.jpg | Exact last frame of opening.mp4 — the hero background |
+| assets/gallery/shinto-rainy-0N.jpg (+ `-800` versions) | **TEMPORARY PLACEHOLDERS** — replace with the couple's photos (1280x855 and 800x534, same names) |
+| assets/og-image.jpg | WhatsApp/social preview (1200x675) |
+| assets/song.mp3 | Background music (unchanged from the original) |
+| assets/bg-tuscan.jpg, couple-frames.jpg, couple-footer-bg.jpg, venue-bg.jpg | Section backgrounds (unchanged) |
 
-## Edit in script.js (`CONFIG`)
-- `ceremonyMapUrl`, `receptionMapUrl` — paste Google Maps links; buttons stay hidden while empty.
-- `eventDate` — `2027-01-04T11:30:00+05:30` (countdown + calendar).
-- `calendar.durationMinutes` — no end time was supplied, so 60 minutes is used for the calendar file.
-- `gallery` — add photo objects to reveal the "Our Moments" section (hidden until then).
+## Edit in script.js (top, `CONFIG`)
+- `ceremonyMapUrl` — Google Maps link for St. John Nepumcian Forane Church, Parappur (betrothal ceremony). While empty, its "View Location" button is hidden.
+- `receptionMapUrl` — Google Maps link for Mar Joseph Kundukulam Parish Hall, Parappur (reception). While empty, its button is hidden.
+- `weddingDate` — countdown target (the betrothal ceremony): `2027-01-04T11:30:00+05:30` (IST). Never shows negative values.
+
+## How the opening works
+1. Visitor taps the seal → overlay text fades, video plays (muted), music starts, scrolling is locked.
+2. When the video fires `ended`, the overlay fades out over the identical static hero-poster.jpg, then **Rainy & Shinto** fades in and scrolling unlocks.
+3. If the video errors, is blocked, or never starts, the page goes straight to the final-frame hero with the names.
 
 ## Before publishing
-The site URL in index.html meta tags (canonical, og:url, og:image, twitter:image) is **https://rainy-shinto-betrothal.vercel.app/**. Replace it if your domain differs; WhatsApp needs the absolute og:image URL.
-
-If you replace the opening video, re-extract both frames (first -> opening-poster.jpg, last -> hero-poster.jpg) and adjust `--bg-pos-y` / the hero text offset in index.html if the cross moves.
+Site URL in the meta tags (canonical, og:url, og:image, twitter:image) is `https://rainy-shinto-betrothal.vercel.app/` (proposed — confirm it matches the real Vercel URL) — change it in index.html if the final domain is different (the OG image must be an absolute URL).
